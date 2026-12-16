@@ -1,0 +1,92 @@
+# System Design for PHP Developers
+
+**A practical system design guide for PHP and Laravel developers: caching, queues, database scaling, read replicas, sharding, rate limiting, file storage, search and observability, with Mermaid diagrams, Laravel code and five worked case studies.**
+
+[![Chapters: 10](https://img.shields.io/badge/chapters-10-success.svg)](#chapters)
+[![Case studies: 5](https://img.shields.io/badge/case%20studies-5-blue.svg)](#case-studies)
+[![Diagrams: Mermaid](https://img.shields.io/badge/diagrams-Mermaid-ff3670.svg)](#how-to-read-this-guide)
+[![Laravel 12 and 13](https://img.shields.io/badge/Laravel-12%20%7C%2013-FF2D20.svg?logo=laravel&logoColor=white)](https://laravel.com/docs)
+[![Checked: npm test](https://img.shields.io/badge/checked-npm%20test-brightgreen.svg)](#checks)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+Most system design material is written for Java or Go teams running hundreds of microservices. This guide is for the rest of us: PHP and Laravel developers who run real products on a few servers, want to understand what happens when traffic grows, and want to answer system design interview questions with confidence. Every idea comes with the Laravel feature or package that implements it.
+
+> **Tip:** Pehle [Scalability Fundamentals](docs/01-fundamentals.md) parhein. Baqi chapters kisi bhi tarteeb mein parhe ja sakte hain, aur case studies mein sab kuch ek saath istemal hota hai.
+
+## Who this guide is for
+
+- **Laravel developers** whose app is getting slower as traffic and data grow.
+- **Mid-level PHP developers** preparing for senior roles or system design interviews.
+- **Freelancers and agencies** who need to explain architecture decisions to clients.
+- **Students** who know Laravel basics and want to understand how large systems work.
+
+## Chapters
+
+| # | Chapter | What you will learn |
+| --- | --- | --- |
+| 1 | [Scalability Fundamentals](docs/01-fundamentals.md) | The PHP request lifecycle, latency numbers, vertical vs horizontal scaling, stateless servers, load balancing, estimates |
+| 2 | [Caching](docs/02-caching.md) | Cache layers, cache-aside, invalidation, stampedes and locks, `Cache::flexible`, keys, TTLs and Redis eviction |
+
+## Case studies
+
+Each case study follows the same structure: requirements, capacity estimates, API design, data model, high-level design, deep dives, failure modes, trade-offs and key takeaways.
+
+| # | Case study | Main topics |
+| --- | --- | --- |
+
+## How to read this guide
+
+- Read [chapter 1](docs/01-fundamentals.md) first: it introduces the vocabulary and the estimation method used everywhere else.
+- Diagrams are written in [Mermaid](https://mermaid.js.org), which GitHub renders directly in Markdown. You can copy any diagram into your own docs.
+- Code targets **Laravel 12 and 13** on **PHP 8.3+**. Snippets are short and focused; they leave out imports only where the class is obvious.
+- Numbers (latency, throughput) are rough orders of magnitude for reasoning, not benchmarks. Measure your own system.
+
+### A system design answer in six steps
+
+Use the same structure in interviews and in real design documents:
+
+1. **Clarify requirements**: functional (what it does) and non-functional (latency, availability, consistency).
+2. **Estimate scale**: requests per second at peak, storage, read-to-write ratio.
+3. **Design the API** and **the data model**.
+4. **Draw the high-level design**: clients, load balancer, app servers, cache, queue, database, storage.
+5. **Deep dive** into the hardest parts: hot paths, contention, consistency.
+6. **Discuss failure modes and trade-offs**: what breaks, what you chose, and why.
+
+## Checks
+
+`npm test` (Node 22+, no dependencies) runs unit tests and then checks the whole guide:
+
+- relative links and `#anchor` links between files,
+- required sections in every chapter and case study, in order,
+- a structural lint of every Mermaid diagram (diagram type, brackets, quotes, block nesting, sequence and ER statements),
+- `php -l` on every PHP snippet, when PHP is installed.
+
+```bash
+npm test
+```
+
+## Contributing
+
+Corrections, better diagrams and new case studies are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and run `npm test` before opening a pull request.
+
+## FAQ
+
+**Do I need microservices to scale a Laravel app?**
+No. A well-structured Laravel monolith with Redis, queues, a read replica and a CDN handles a lot of traffic. This guide shows how far that goes and what to do after.
+
+**Is this enough for system design interviews?**
+It covers the building blocks and the six-step answer structure that interviewers look for, with PHP-specific depth. Practise by redoing the case studies on a whiteboard without looking.
+
+**Why Mermaid and not images?**
+Mermaid diagrams are text: they render on GitHub, are easy to review in pull requests, and you can edit them.
+
+**Does this apply to WordPress or Symfony?**
+The concepts do. The code examples use Laravel, but caching, queues, replicas, rate limiting and observability work the same way in any PHP stack.
+
+## License
+
+[MIT](LICENSE). Laravel is a trademark of Taylor Otwell; this guide is not affiliated with Laravel or any product it mentions.
+
+---
+
+Built by [Asim Saleem](https://www.asimsaleem.dev), a Laravel developer in Karachi. If this guide helps you, a star on [GitHub](https://github.com/asimcreative/system-design-for-php-developers) helps other developers find it.
