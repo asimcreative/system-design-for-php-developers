@@ -114,7 +114,7 @@ class CreateUploadController
 }
 ```
 
-Never trust the browser: after the upload, check the object's real size and content type, and only then mark it as ready. Use generated file names (ULIDs), never the user's file name, as the storage key.
+Never trust the browser: after the upload, check the object's real size and content type, and only then mark it as ready. Use random file names (ULIDs), never the user's file name, as the storage key.
 
 ## Processing images on a queue
 

@@ -128,7 +128,7 @@ Call `ShardManager::use()` in a middleware after identifying the tenant (from th
 
 Auto-increment ids are unique only within one database. Across shards, two orders can both get id 1001. Options:
 
-- **UUIDs or ULIDs**: generated in PHP, globally unique, no coordination. ULIDs (`$table->ulid('id')` and the `HasUlids` trait) are sortable by time, which keeps B-tree indexes efficient. They are larger than integers.
+- **UUIDs or ULIDs**: created in PHP, globally unique, no coordination. ULIDs (`$table->ulid('id')` and the `HasUlids` trait) are sortable by time, which keeps B-tree indexes efficient. They are larger than integers.
 - **Shard-prefixed ids**: combine the shard number and a local sequence, as in Snowflake-style ids (timestamp, shard id, sequence in a 64-bit integer).
 - **Ticket server**: a central service that hands out id ranges. Simple, but another component to keep available.
 

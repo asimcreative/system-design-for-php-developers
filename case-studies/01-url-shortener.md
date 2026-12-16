@@ -107,7 +107,7 @@ flowchart LR
 | Hash the URL | `base62(substr(md5(url), 0, 7))` | Same URL gets the same code | Collisions must be handled; codes leak nothing but are deterministic |
 | Encode the auto-increment id | `base62(id)` | No collisions, very short codes | Sequential: easy to enumerate all links |
 | Random code | 7 random base62 characters, retry on collision | Not guessable, simple | Needs a unique index and a retry loop |
-| Pre-generated pool | A job fills a table of unused codes | No collision checks at request time | Another moving part |
+| Pre-filled pool | A job fills a table of unused codes | No collision checks at request time | Another moving part |
 
 Random codes with a unique index are a good default. With 3.5 trillion possible codes and a few hundred million used, a collision is rare, and the unique index makes it safe.
 
