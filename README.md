@@ -30,6 +30,7 @@ Most system design material is written for Java or Go teams running hundreds of 
 | 4 | [Database Scaling](docs/04-database-scaling.md) | Indexes and EXPLAIN, N+1 queries, pagination, connection limits, partitioning, archiving, zero-downtime migrations |
 | 5 | [Read Replicas](docs/05-read-replicas.md) | Primary-replica replication, Laravel read and write connections, the `sticky` option, replication lag |
 | 6 | [Sharding Basics](docs/06-sharding.md) | When to shard, shard keys, routing in Laravel, cross-shard queries, unique ids, multi-tenancy |
+| 7 | [Rate Limiting](docs/07-rate-limiting.md) | Fixed window, sliding window and token bucket, `RateLimiter`, per-plan limits, protecting OTP and login, outgoing limits |
 
 ## Case studies
 
