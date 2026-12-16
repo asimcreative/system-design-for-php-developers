@@ -3,6 +3,13 @@
 All notable changes to this guide are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## Unreleased
+## 1.0.0 - 2026-12-16
 
-- Work in progress.
+### Added
+
+- Ten chapters for PHP and Laravel developers: scalability fundamentals, caching, queues and background jobs, database scaling, read replicas, sharding basics, rate limiting, file storage, search, and observability.
+- Five worked case studies with requirements, capacity estimates, API design, data model, high-level design, deep dives, failure modes and trade-offs: URL shortener, e-commerce checkout, notification system, flash sale and multi-tenant SaaS.
+- 35 Mermaid diagrams (flowcharts, sequence, ER and state diagrams) and 47 Laravel and PHP code examples for Laravel 12 and 13.
+- Pakistan-relevant details where they fit: cash on delivery, PKR amounts, SMS and WhatsApp OTPs, Urdu and Roman Urdu search, shared mobile IPs.
+- `npm test`: unit tests plus a dependency-free checker for links and anchors, required sections, Mermaid structure and `php -l` on every PHP snippet.
+- Contribution guidelines.
