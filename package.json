@@ -1,0 +1,31 @@
+{
+  "name": "system-design-for-php-developers",
+  "version": "1.0.0",
+  "description": "System design guide for PHP and Laravel developers: caching, queues, database scaling, read replicas, sharding, rate limiting, file storage, search and observability, with Mermaid diagrams and five worked case studies.",
+  "private": true,
+  "type": "module",
+  "author": "Muhammad Asim Saleem (https://www.asimsaleem.dev)",
+  "license": "MIT",
+  "homepage": "https://github.com/asimcreative/system-design-for-php-developers#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/asimcreative/system-design-for-php-developers.git"
+  },
+  "keywords": [
+    "system-design",
+    "php",
+    "laravel",
+    "scalability",
+    "caching",
+    "queues",
+    "database-scaling",
+    "mermaid"
+  ],
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "test": "node --test && node scripts/check.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
