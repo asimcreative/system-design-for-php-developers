@@ -28,6 +28,7 @@ Most system design material is written for Java or Go teams running hundreds of 
 | 2 | [Caching](docs/02-caching.md) | Cache layers, cache-aside, invalidation, stampedes and locks, `Cache::flexible`, keys, TTLs and Redis eviction |
 | 3 | [Queues and Background Jobs](docs/03-queues.md) | When to queue, Horizon, retries and backoff, idempotency, batches and chains, dead letters, scaling workers |
 | 4 | [Database Scaling](docs/04-database-scaling.md) | Indexes and EXPLAIN, N+1 queries, pagination, connection limits, partitioning, archiving, zero-downtime migrations |
+| 5 | [Read Replicas](docs/05-read-replicas.md) | Primary-replica replication, Laravel read and write connections, the `sticky` option, replication lag |
 
 ## Case studies
 
