@@ -29,6 +29,7 @@ Most system design material is written for Java or Go teams running hundreds of 
 | 3 | [Queues and Background Jobs](docs/03-queues.md) | When to queue, Horizon, retries and backoff, idempotency, batches and chains, dead letters, scaling workers |
 | 4 | [Database Scaling](docs/04-database-scaling.md) | Indexes and EXPLAIN, N+1 queries, pagination, connection limits, partitioning, archiving, zero-downtime migrations |
 | 5 | [Read Replicas](docs/05-read-replicas.md) | Primary-replica replication, Laravel read and write connections, the `sticky` option, replication lag |
+| 6 | [Sharding Basics](docs/06-sharding.md) | When to shard, shard keys, routing in Laravel, cross-shard queries, unique ids, multi-tenancy |
 
 ## Case studies
 
