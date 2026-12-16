@@ -41,6 +41,8 @@ Each case study follows the same structure: requirements, capacity estimates, AP
 
 | # | Case study | Main topics |
 | --- | --- | --- |
+| 1 | [URL Shortener](case-studies/01-url-shortener.md) | Short code generation, read-heavy caching, redirects, click analytics through a queue |
+| 2 | [E-commerce Checkout](case-studies/02-ecommerce-checkout.md) | Stock reservation, idempotency keys, payment gateway callbacks, cash on delivery, the outbox pattern |
 
 ## How to read this guide
 
