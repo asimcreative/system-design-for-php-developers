@@ -45,6 +45,7 @@ Each case study follows the same structure: requirements, capacity estimates, AP
 | 2 | [E-commerce Checkout](case-studies/02-ecommerce-checkout.md) | Stock reservation, idempotency keys, payment gateway callbacks, cash on delivery, the outbox pattern |
 | 3 | [Notification System](case-studies/03-notification-system.md) | Email, SMS, WhatsApp and push, user preferences, fan-out, provider failover, rate limits |
 | 4 | [Flash Sale](case-studies/04-flash-sale.md) | Extreme contention on stock, Redis counters, waiting rooms, protecting the database |
+| 5 | [Multi-tenant SaaS](case-studies/05-multi-tenant-saas.md) | Tenant isolation models, noisy neighbours, per-tenant limits, storage, search and growing into shards |
 
 ## How to read this guide
 
