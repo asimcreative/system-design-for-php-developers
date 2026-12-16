@@ -1,6 +1,6 @@
 # 8. File Storage
 
-[Back to the README](../README.md)
+[Back to the README](../README.md) · Previous: [Rate Limiting](07-rate-limiting.md) · Next: [Search](09-search.md)
 
 Uploads are where many PHP applications first break when they add a second server: the file was saved on server 1, and server 2 returns a 404. Files also eat disk space, bandwidth and PHP worker time. This chapter covers object storage, direct uploads, image processing, CDNs, private files and backups.
 
@@ -239,4 +239,4 @@ class DownloadInvoiceController
 - Keep private files private and hand out short-lived temporary URLs after an authorisation check.
 - Plan versioning, lifecycle rules and backups from the start.
 
-[Back to the README](../README.md)
+[Back to the README](../README.md) · Previous: [Rate Limiting](07-rate-limiting.md) · Next: [Search](09-search.md)

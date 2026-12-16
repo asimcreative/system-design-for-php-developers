@@ -1,6 +1,6 @@
 # 10. Observability
 
-[Back to the README](../README.md)
+[Back to the README](../README.md) · Previous: [Search](09-search.md)
 
 You cannot scale or fix what you cannot see. Observability is the ability to answer "what is happening and why?" from the outside: from logs, metrics and traces. For a Laravel application this means structured logs, a few key metrics, error tracking, health checks and alerts that wake you up only when users are affected.
 
@@ -208,4 +208,4 @@ Alerting rules that keep people sane:
 - Keep load balancer health checks cheap, monitor deeper health separately, and add a scheduler heartbeat.
 - Define SLOs and alert on user-facing symptoms with actionable runbooks.
 
-[Back to the README](../README.md)
+[Back to the README](../README.md) · Previous: [Search](09-search.md)

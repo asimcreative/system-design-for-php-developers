@@ -1,6 +1,6 @@
 # 6. Sharding Basics
 
-[Back to the README](../README.md)
+[Back to the README](../README.md) · Previous: [Read Replicas](05-read-replicas.md) · Next: [Rate Limiting](07-rate-limiting.md)
 
 Sharding splits one logical database across several physical databases, each holding a subset of the rows. It is the most powerful way to scale writes and storage, and also the most expensive in complexity. This chapter explains when it is worth it, how to choose a shard key, and how a Laravel application routes queries to the right shard.
 
@@ -169,4 +169,4 @@ A directory-based design makes step 3 a single update, which is why it is popula
 - A cached directory gives the most flexibility for moving and isolating tenants.
 - Use ULIDs or another global id scheme, and design around cross-shard queries and transactions.
 
-[Back to the README](../README.md)
+[Back to the README](../README.md) · Previous: [Read Replicas](05-read-replicas.md) · Next: [Rate Limiting](07-rate-limiting.md)

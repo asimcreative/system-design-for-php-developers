@@ -1,6 +1,6 @@
 # 5. Read Replicas
 
-[Back to the README](../README.md)
+[Back to the README](../README.md) · Previous: [Database Scaling](04-database-scaling.md) · Next: [Sharding Basics](06-sharding.md)
 
 Most web applications read far more than they write: product pages, listings, dashboards and reports. A read replica is a copy of the primary database that serves those reads, so the primary can focus on writes. Laravel supports this out of the box, but replication lag means you must think about which reads can be slightly stale.
 
@@ -185,4 +185,4 @@ A replica can be promoted to primary when the primary fails, but this is not aut
 - Handle cross-request consistency deliberately: short primary pinning after writes, or always use the primary for critical data.
 - Give reports their own replica and connection, and monitor replication lag.
 
-[Back to the README](../README.md)
+[Back to the README](../README.md) · Previous: [Database Scaling](04-database-scaling.md) · Next: [Sharding Basics](06-sharding.md)

@@ -1,6 +1,6 @@
 # Case Study 2: E-commerce Checkout
 
-[Back to the README](../README.md)
+[Back to the README](../README.md) · Previous case study: [URL Shortener](01-url-shortener.md) · Next case study: [Notification System](03-notification-system.md)
 
 Design the checkout for an online store in Pakistan built with Laravel: cart to order, stock reservation, payment by card or mobile wallet through a payment gateway, and cash on delivery (COD). Checkout is where correctness matters more than anywhere else: never sell stock you do not have, never charge twice, never lose a paid order.
 
@@ -327,4 +327,4 @@ COD is very popular in Pakistan, and so are fake orders and refused deliveries. 
 - Release expired reservations with a scheduled job and decide how to handle late payments.
 - Design COD with confirmation, limits and refusal tracking: it is a business problem with technical solutions.
 
-[Back to the README](../README.md)
+[Back to the README](../README.md) · Previous case study: [URL Shortener](01-url-shortener.md) · Next case study: [Notification System](03-notification-system.md)

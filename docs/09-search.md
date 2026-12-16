@@ -1,6 +1,6 @@
 # 9. Search
 
-[Back to the README](../README.md)
+[Back to the README](../README.md) · Previous: [File Storage](08-file-storage.md) · Next: [Observability](10-observability.md)
 
 Search starts as `WHERE name LIKE '%shirt%'` and works fine until the products table has a few hundred thousand rows, users expect typo tolerance, and the database starts scanning tables on every keystroke. This chapter covers the options from MySQL full-text to dedicated search engines, and how to keep an index in sync with Laravel Scout.
 
@@ -211,4 +211,4 @@ Autocomplete sends a request on every keystroke, so it can multiply your search 
 - Use Scout with queued indexing, after-commit dispatch, and regular reconciliation.
 - Design small, denormalised documents and plan for Urdu and Roman Urdu text.
 
-[Back to the README](../README.md)
+[Back to the README](../README.md) · Previous: [File Storage](08-file-storage.md) · Next: [Observability](10-observability.md)

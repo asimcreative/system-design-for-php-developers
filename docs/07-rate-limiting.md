@@ -1,6 +1,6 @@
 # 7. Rate Limiting
 
-[Back to the README](../README.md)
+[Back to the README](../README.md) · Previous: [Sharding Basics](06-sharding.md) · Next: [File Storage](08-file-storage.md)
 
 Rate limiting caps how often a client can do something in a time window. It protects your servers from abuse and accidental floods, protects your wallet from SMS and API bills, and keeps one noisy customer from degrading the service for everyone. Laravel's `RateLimiter` covers most needs with a few lines.
 
@@ -248,4 +248,4 @@ IP-based limits are blunt: many users in Pakistan share IP addresses through mob
 - Respect outgoing API limits with the `RateLimited` job middleware.
 - Enforce coarse limits at the edge and business limits in Laravel, and always return 429 with `Retry-After`.
 
-[Back to the README](../README.md)
+[Back to the README](../README.md) · Previous: [Sharding Basics](06-sharding.md) · Next: [File Storage](08-file-storage.md)

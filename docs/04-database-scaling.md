@@ -1,6 +1,6 @@
 # 4. Database Scaling
 
-[Back to the README](../README.md)
+[Back to the README](../README.md) · Previous: [Queues and Background Jobs](03-queues.md) · Next: [Read Replicas](05-read-replicas.md)
 
 The database is where most PHP applications hit their first real scaling wall. The good news: the first ten times of improvement usually come from indexes, better queries and less work per request, not from new infrastructure. This chapter goes through those steps in the order you should try them.
 
@@ -240,4 +240,4 @@ flowchart LR
 - Batch writes, keep transactions short, and move hot counters to Redis.
 - Keep growing tables small with pruning, archiving or partitioning, and change big tables with expand and contract.
 
-[Back to the README](../README.md)
+[Back to the README](../README.md) · Previous: [Queues and Background Jobs](03-queues.md) · Next: [Read Replicas](05-read-replicas.md)

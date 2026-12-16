@@ -1,6 +1,6 @@
 # Case Study 3: Notification System
 
-[Back to the README](../README.md)
+[Back to the README](../README.md) · Previous case study: [E-commerce Checkout](02-ecommerce-checkout.md) · Next case study: [Flash Sale](04-flash-sale.md)
 
 Design a notification service for a Laravel platform that sends order updates, OTPs, reminders and marketing messages through email, SMS, WhatsApp and push notifications. It must respect user preferences, survive provider outages, and send a campaign to a million users without delaying a single OTP.
 
@@ -331,4 +331,4 @@ Providers call webhooks with delivery status. Verify the signature, look the mes
 - Use a circuit breaker and a backup provider for critical channels.
 - Fan out campaigns in chunks, rate limited per provider, with progress tracking and a pause switch.
 
-[Back to the README](../README.md)
+[Back to the README](../README.md) · Previous case study: [E-commerce Checkout](02-ecommerce-checkout.md) · Next case study: [Flash Sale](04-flash-sale.md)

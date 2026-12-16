@@ -1,6 +1,6 @@
 # 2. Caching
 
-[Back to the README](../README.md)
+[Back to the README](../README.md) · Previous: [Scalability Fundamentals](01-fundamentals.md) · Next: [Queues and Background Jobs](03-queues.md)
 
 Caching is the cheapest way to make a PHP application faster and to protect the database. It is also the easiest way to show users stale or wrong data. This chapter covers where to cache, which pattern to use, and how to keep the cache correct.
 
@@ -211,4 +211,4 @@ Redis keeps everything in memory, so plan for it:
 - Protect hot keys from stampedes with locks, `Cache::flexible` or pre-warming.
 - Keys must include every input that changes the result, and Redis needs memory limits and the right eviction policy.
 
-[Back to the README](../README.md)
+[Back to the README](../README.md) · Previous: [Scalability Fundamentals](01-fundamentals.md) · Next: [Queues and Background Jobs](03-queues.md)

@@ -1,6 +1,6 @@
 # 3. Queues and Background Jobs
 
-[Back to the README](../README.md)
+[Back to the README](../README.md) · Previous: [Caching](02-caching.md) · Next: [Database Scaling](04-database-scaling.md)
 
 A queue lets a request do the minimum work, respond quickly, and hand the rest to background workers. It also absorbs traffic spikes and isolates you from slow third-party APIs. This chapter covers how to use Laravel queues safely at scale.
 
@@ -291,4 +291,4 @@ The order and the message are saved in one transaction, so either both exist or 
 - Split work into priority queues, scale workers on wait time, and restart them on deploy.
 - Dispatch after commit, and use the outbox pattern when losing a job is unacceptable.
 
-[Back to the README](../README.md)
+[Back to the README](../README.md) · Previous: [Caching](02-caching.md) · Next: [Database Scaling](04-database-scaling.md)

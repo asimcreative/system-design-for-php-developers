@@ -1,6 +1,6 @@
 # Case Study 5: Multi-tenant SaaS
 
-[Back to the README](../README.md)
+[Back to the README](../README.md) · Previous case study: [Flash Sale](04-flash-sale.md)
 
 Design a multi-tenant SaaS in Laravel: an invoicing and inventory product for small businesses, where each business (tenant) has its own users, customers, invoices and files. It starts with 50 tenants on one server and should grow to 10,000, including a few large customers who need more isolation. This is the most common architecture question for Laravel freelancers and product teams.
 
@@ -265,4 +265,4 @@ Migrations now run across all tenant databases: run them per connection in a loo
 - Control noisy neighbours with per-tenant rate limits, quotas, separate queues and per-tenant metrics.
 - Plan per-tenant export, restore and deletion as first-class, tested operations.
 
-[Back to the README](../README.md)
+[Back to the README](../README.md) · Previous case study: [Flash Sale](04-flash-sale.md)

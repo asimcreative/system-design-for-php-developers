@@ -1,6 +1,6 @@
 # Case Study 4: Flash Sale
 
-[Back to the README](../README.md)
+[Back to the README](../README.md) · Previous case study: [Notification System](03-notification-system.md) · Next case study: [Multi-tenant SaaS](05-multi-tenant-saas.md)
 
 Design a flash sale for a Laravel store: 500 units of a popular phone at a big discount, going live at exactly 12:00 on a big shopping day (think 11.11 or a Black Friday sale). Tens of thousands of people refresh the page at 11:59. The system must sell exactly 500 units, stay up for everyone else, and feel fair.
 
@@ -267,4 +267,4 @@ sequenceDiagram
 - Isolate the sale from the rest of the store, and back Redis decisions with database unique indexes and reconciliation.
 - Load test and rehearse: a flash sale is a scheduled incident.
 
-[Back to the README](../README.md)
+[Back to the README](../README.md) · Previous case study: [Notification System](03-notification-system.md) · Next case study: [Multi-tenant SaaS](05-multi-tenant-saas.md)

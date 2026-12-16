@@ -1,6 +1,6 @@
 # Case Study 1: URL Shortener
 
-[Back to the README](../README.md)
+[Back to the README](../README.md) · Next case study: [E-commerce Checkout](02-ecommerce-checkout.md)
 
 Design a service like bit.ly in Laravel: users create short links such as `https://sho.rt/aZ3kQ9` that redirect to long URLs, and see click statistics. It is a classic interview question because it is simple to describe but touches id generation, caching, read-heavy scaling and analytics.
 
@@ -231,4 +231,4 @@ If Redis loses the list (crash without persistence), you lose a few minutes of c
 - Never write analytics one row per event in the request: buffer in Redis and aggregate on a schedule.
 - Decide 301 vs 302 based on whether analytics and editability matter more than repeat-visit speed.
 
-[Back to the README](../README.md)
+[Back to the README](../README.md) · Next case study: [E-commerce Checkout](02-ecommerce-checkout.md)

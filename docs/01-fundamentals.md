@@ -1,6 +1,6 @@
 # 1. Scalability Fundamentals for PHP Applications
 
-[Back to the README](../README.md)
+[Back to the README](../README.md) · Next: [Caching](02-caching.md)
 
 Before reaching for Redis clusters and sharding, you need a clear picture of how a PHP request is served, where time goes, and what "scaling" actually means for a Laravel application. This chapter builds that picture.
 
@@ -172,4 +172,4 @@ Use these questions for every design in this guide, and in interviews:
 - Scale vertically first, then horizontally, and expect the database to be the hardest part.
 - Rough numbers (requests per second at peak, data size) drive every design decision.
 
-[Back to the README](../README.md)
+[Back to the README](../README.md) · Next: [Caching](02-caching.md)
