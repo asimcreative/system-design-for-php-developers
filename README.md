@@ -33,6 +33,7 @@ Most system design material is written for Java or Go teams running hundreds of 
 | 7 | [Rate Limiting](docs/07-rate-limiting.md) | Fixed window, sliding window and token bucket, `RateLimiter`, per-plan limits, protecting OTP and login, outgoing limits |
 | 8 | [File Storage](docs/08-file-storage.md) | Object storage, direct uploads with presigned URLs, image processing on queues, CDNs, private files, backups |
 | 9 | [Search](docs/09-search.md) | `LIKE` vs full-text vs search engines, Laravel Scout, Meilisearch and Typesense, keeping the index in sync, Urdu text |
+| 10 | [Observability](docs/10-observability.md) | Logs, metrics and traces, structured logging, Pulse and Telescope, health checks, SLOs and alerts |
 
 ## Case studies
 
