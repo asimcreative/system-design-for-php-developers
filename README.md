@@ -2,12 +2,7 @@
 
 **A practical system design guide for PHP and Laravel developers: caching, queues, database scaling, read replicas, sharding, rate limiting, file storage, search and observability, with Mermaid diagrams, Laravel code and five worked case studies.**
 
-[![CI](https://github.com/asimcreative/system-design-for-php-developers/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/system-design-for-php-developers/actions/workflows/ci.yml)
-[![Chapters: 10](https://img.shields.io/badge/chapters-10-success.svg)](#chapters)
-[![Case studies: 5](https://img.shields.io/badge/case%20studies-5-blue.svg)](#case-studies)
-[![Diagrams: Mermaid](https://img.shields.io/badge/diagrams-Mermaid-ff3670.svg)](#how-to-read-this-guide)
-[![Laravel 12 and 13](https://img.shields.io/badge/Laravel-12%20%7C%2013-FF2D20.svg?logo=laravel&logoColor=white)](https://laravel.com/docs)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/asimcreative/system-design-for-php-developers/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/system-design-for-php-developers/actions/workflows/ci.yml) [![Chapters: 10](https://img.shields.io/badge/chapters-10-success.svg)](#chapters) [![Case studies: 5](https://img.shields.io/badge/case%20studies-5-blue.svg)](#case-studies) [![Diagrams: Mermaid](https://img.shields.io/badge/diagrams-Mermaid-ff3670.svg)](#how-to-read-this-guide) [![Laravel 12 and 13](https://img.shields.io/badge/Laravel-12%20%7C%2013-FF2D20.svg?logo=laravel&logoColor=white)](https://laravel.com/docs) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Most system design material is written for Java or Go teams running hundreds of microservices. This guide is for the rest of us: PHP and Laravel developers who run real products on a few servers, want to understand what happens when traffic grows, and want to answer system design interview questions with confidence. Every idea comes with the Laravel feature or package that implements it.
 
@@ -84,17 +79,13 @@ Corrections, better diagrams and new case studies are welcome. Please read [CONT
 
 ## FAQ
 
-**Do I need microservices to scale a Laravel app?**
-No. A well-structured Laravel monolith with Redis, queues, a read replica and a CDN handles a lot of traffic. This guide shows how far that goes and what to do after.
+**Do I need microservices to scale a Laravel app?** No. A well-structured Laravel monolith with Redis, queues, a read replica and a CDN handles a lot of traffic. This guide shows how far that goes and what to do after.
 
-**Is this enough for system design interviews?**
-It covers the building blocks and the six-step answer structure that interviewers look for, with PHP-specific depth. Practise by redoing the case studies on a whiteboard without looking.
+**Is this enough for system design interviews?** It covers the building blocks and the six-step answer structure that interviewers look for, with PHP-specific depth. Practise by redoing the case studies on a whiteboard without looking.
 
-**Why Mermaid and not images?**
-Mermaid diagrams are text: they render on GitHub, are easy to review in pull requests, and you can edit them.
+**Why Mermaid and not images?** Mermaid diagrams are text: they render on GitHub, are easy to review in pull requests, and you can edit them.
 
-**Does this apply to WordPress or Symfony?**
-The concepts do. The code examples use Laravel, but caching, queues, replicas, rate limiting and observability work the same way in any PHP stack.
+**Does this apply to WordPress or Symfony?** The concepts do. The code examples use Laravel, but caching, queues, replicas, rate limiting and observability work the same way in any PHP stack.
 
 ## License
 
