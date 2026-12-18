@@ -22,10 +22,12 @@ export function scanMarkdown(markdown) {
   let fence = null;
   let current = null;
   lines.forEach((line, index) => {
-    const marker = line.match(/^\s*(`{3,}|~{3,})\s*([\w+-]*)\s*$/);
+    // The language is the first word of the info string ("```php title" is php);
+    // a closing fence has no info string at all.
+    const marker = line.match(/^\s*(`{3,}|~{3,})\s*([^\s`]*)(.*)$/);
     if (fence) {
       prose.push('');
-      if (marker && marker[1][0] === fence[0] && marker[1].length >= fence.length && !marker[2]) {
+      if (marker && marker[1][0] === fence[0] && marker[1].length >= fence.length && !marker[2] && !marker[3].trim()) {
         blocks.push(current);
         fence = null;
         current = null;
