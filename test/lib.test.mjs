@@ -24,6 +24,16 @@ test('scanMarkdown collects code blocks and reports unclosed fences', () => {
   assert.equal(scanned.unclosed, 7);
 });
 
+test('scanMarkdown reads the language from an info string with more words', () => {
+  const scanned = scanMarkdown('```php title="app/Jobs/SendSms.php"\necho 1;\n```\n\n## After\n\n```mermaid\nflowchart LR\n```\n');
+  assert.deepEqual(scanned.blocks.map((block) => [block.lang, block.line, block.code]), [
+    ['php', 1, 'echo 1;'],
+    ['mermaid', 7, 'flowchart LR'],
+  ]);
+  assert.equal(scanned.unclosed, null);
+  assert.equal(scanned.prose[4], '## After');
+});
+
 test('links skips inline code and keeps line numbers', () => {
   const found = links('See [cache](02-caching.md#ttl).\n\nNot `[a](b.md)` here.\n\n![diagram](img.png)');
   assert.deepEqual(found, [

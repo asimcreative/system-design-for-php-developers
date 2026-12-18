@@ -2,6 +2,12 @@
 
 All notable changes to this guide are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## Unreleased
+
+### Fixed
+
+- `npm test` did not recognise a code fence with more than a language in its info string (for example ` ```php title="app/Jobs/SendSms.php" `): that block was read as prose, its closing fence opened a new block, and the rest of the file was checked the wrong way round. The language is now the first word of the info string.
+
 ## 1.0.0 - 2026-12-16
 
 ### Added
