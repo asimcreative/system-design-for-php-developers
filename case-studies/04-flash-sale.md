@@ -77,7 +77,7 @@ erDiagram
   }
 ```
 
-A unique index on `flash_claims (flash_sale_id, user_id)` enforces one claim per customer in the database, as a backstop to the Redis check.
+A unique index on `flash_claims (flash_sale_id, user_id)` enforces one claim per customer in the database, as a backstop to the Redis check. A customer whose claim expired may try again, so the job that saves a claim must reuse the expired row (set it back to `reserved` with the new id and `expires_at`) instead of inserting a second one, which the index would refuse.
 
 ## High-level design
 
@@ -107,6 +107,7 @@ The check "is there stock left and has this user not bought yet?" and the decrem
 
 namespace App\FlashSale;
 
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Redis;
 
 class ClaimGate
@@ -143,11 +144,16 @@ LUA;
             "flash:{$saleId}:buyers",
             $userId,
         );
+
+        // The claim endpoint answers from this flag before it asks Redis for stock.
+        Cache::forget("flash:{$saleId}:sold_out");
     }
 }
 ```
 
 The stock counter is loaded into Redis before the sale (`SET flash:42:stock 500`), from the database value.
+
+`release()` must also clear the `sold_out` flag that the claim endpoint sets below. The flag lives for 15 minutes and unpaid claims expire after 10, so without that line every returned unit would be refused as "Sold out" until the flag expires.
 
 ### The claim endpoint
 

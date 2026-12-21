@@ -8,6 +8,7 @@ All notable changes to this guide are documented in this file. The format follow
 
 - `npm test` did not recognise a code fence with more than a language in its info string (for example ` ```php title="app/Jobs/SendSms.php" `): that block was read as prose, its closing fence opened a new block, and the rest of the file was checked the wrong way round. The language is now the first word of the info string.
 - Queues chapter: the idempotent notification job recorded the message as sent before sending it, so when sending failed the retry stopped at "already sent" and the customer never got it. The insert and the send now share a transaction, and the text explains the trade-off.
+- Flash sale case study: returned units could not be bought, because releasing an unpaid claim left the 15-minute `sold_out` flag in place. `release()` now clears it. The data model also says how a customer whose claim expired can claim again despite the unique index.
 
 ## 1.0.0 - 2026-12-16
 
