@@ -133,20 +133,25 @@ class SendShippedNotification implements ShouldQueue
     public function handle(): void
     {
         try {
-            // sent_notifications has a unique index on (order_id, type)
-            DB::table('sent_notifications')->insert([
-                'order_id' => $this->order->id,
-                'type' => 'shipped',
-                'created_at' => now(),
-            ]);
+            DB::transaction(function () {
+                // sent_notifications has a unique index on (order_id, type)
+                DB::table('sent_notifications')->insert([
+                    'order_id' => $this->order->id,
+                    'type' => 'shipped',
+                    'created_at' => now(),
+                ]);
+
+                // If sending throws, the insert is rolled back and the retry sends again.
+                $this->order->customer->notifyNow(new OrderShipped($this->order));
+            });
         } catch (UniqueConstraintViolationException) {
             return; // already sent
         }
-
-        $this->order->customer->notify(new OrderShipped($this->order));
     }
 }
 ```
+
+The transaction matters. With a plain insert followed by the send, a gateway timeout leaves the row behind, the retry finds it and stops, and the customer never gets the message. `notifyNow()` sends inside the transaction even if the notification class is itself queued. One gap is left: if the worker dies after sending but before the commit, the retry sends a second time. For a shipping notice a rare duplicate is better than a lost message; for a payment, use an idempotency key at the provider.
 
 ## Ordering, uniqueness and overlap
 
