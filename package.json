@@ -1,6 +1,6 @@
 {
   "name": "system-design-for-php-developers",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "System design guide for PHP and Laravel developers: caching, queues, database scaling, read replicas, sharding, rate limiting, file storage, search and observability, with Mermaid diagrams and five worked case studies.",
   "private": true,
   "type": "module",
