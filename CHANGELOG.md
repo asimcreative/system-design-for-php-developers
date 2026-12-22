@@ -2,6 +2,12 @@
 
 All notable changes to this guide are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## Unreleased
+
+### Added
+
+- `npm test` runs the flash sale case study's `ClaimGate` and claim controller against a real Redis, with small stand-ins for the Laravel parts: the last unit is claimed, a second customer gets "Sold out", the unpaid claim is released (twice, to show it is returned only once) and the second customer then gets the unit. The release fix in 1.0.1 had only been checked by reading; the case study as it was before that fix fails this test. CI starts a Redis service for it; locally it is skipped when PHP or Redis is missing.
+
 ## 1.0.1 - 2026-12-21
 
 ### Fixed

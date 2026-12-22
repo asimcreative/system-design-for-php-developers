@@ -29,6 +29,11 @@ jobs:
             php: '8.3'
           - node: 24
             php: '8.4'
+    services:
+      redis:
+        image: redis:7
+        ports:
+          - 6379:6379
     steps:
       - uses: actions/checkout@v7
 
@@ -52,3 +57,7 @@ jobs:
 
       - name: Run tests
         run: npm test
+        env:
+          # The flash sale test runs the case study's Lua scripts on this Redis
+          # and must not be skipped here.
+          REQUIRE_REDIS: '1'

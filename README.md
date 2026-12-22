@@ -78,7 +78,8 @@ Use the same structure in interviews and in real design documents:
 - relative links and `#anchor` links between files,
 - required sections in every chapter and case study, in order,
 - a structural lint of every Mermaid diagram (diagram type, brackets, quotes, block nesting, sequence and ER statements),
-- `php -l` on every PHP snippet, when PHP is installed.
+- `php -l` on every PHP snippet, when PHP is installed,
+- the flash sale case study's `ClaimGate` and claim controller, run with small Laravel stand-ins against a real Redis (database 15 at `REDIS_HOST`:`REDIS_PORT`, default `127.0.0.1:6379`): claim, sold out, release and claim again. Skipped when PHP or Redis is missing.
 
 ```bash
 npm test
