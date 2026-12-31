@@ -113,22 +113,20 @@ class SendOtpController
     {
         $data = $request->validate(['phone' => ['required', 'regex:/^03\d{9}$/']]);
 
+        // IP first: a blocked IP must not use up the quota of the numbers it asks for.
         $keys = [
-            'otp:phone:'.$data['phone'] => [3, 600],  // 3 per 10 minutes per number
             'otp:ip:'.$request->ip() => [10, 3600],  // 10 per hour per IP
+            'otp:phone:'.$data['phone'] => [3, 600],  // 3 per 10 minutes per number
         ];
 
         foreach ($keys as $key => [$max, $decay]) {
-            if (RateLimiter::tooManyAttempts($key, $max)) {
+            // hit() counts this request and returns the new total in one step.
+            if (RateLimiter::hit($key, $decay) > $max) {
                 return response()->json([
                     'message' => 'Too many OTP requests. Please try again later.',
                     'retry_after' => RateLimiter::availableIn($key),
                 ], 429);
             }
-        }
-
-        foreach ($keys as $key => [$max, $decay]) {
-            RateLimiter::hit($key, $decay);
         }
 
         $otp->send($data['phone']);
@@ -137,6 +135,8 @@ class SendOtpController
     }
 }
 ```
+
+Count first, then decide. With `tooManyAttempts()` before `hit()`, requests that arrive at the same moment all read the old count, all pass, and each one sends an SMS. `RateLimiter::attempt()` checks and counts in that order too, so it does not close the gap.
 
 Also:
 
