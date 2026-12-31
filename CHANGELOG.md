@@ -4,6 +4,10 @@ All notable changes to this guide are documented in this file. The format follow
 
 ## Unreleased
 
+### Fixed
+
+- Rate limiting chapter: the OTP controller checked the limit and counted the request afterwards, so requests arriving at the same moment all passed and each sent an SMS. It now counts with `RateLimiter::hit()` and compares the returned total, and checks the IP limit first so a blocked IP does not use up a number's quota. `npm test` runs the controller with 10 interleaved requests (needs PHP).
+
 ### Added
 
 - `npm test` runs the flash sale case study's `ClaimGate` and claim controller against a real Redis, with small stand-ins for the Laravel parts: the last unit is claimed, a second customer gets "Sold out", the unpaid claim is released (twice, to show it is returned only once) and the second customer then gets the unit. The release fix in 1.0.1 had only been checked by reading; the case study as it was before that fix fails this test. CI starts a Redis service for it; locally it is skipped when PHP or Redis is missing.
